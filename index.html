@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <link rel="icon" type="image/x-icon" href="https://cdn.vectorstock.com/i/1000v/23/42/student-icon-or-logo-isolated-sign-symbol-vector-47932342.jpg">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #1e5db6, #6fb1ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-card {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 25px;
+            color: #1e5db6;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e5db6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #144a91;
+        }
+
+        .extra-links {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .extra-links a {
+            text-decoration: none;
+            color: #1e5db6;
+            font-weight: bold;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body style="background-color: #1e5db6;">
+
+<div class="login-card">
+    <h2>Student Login</h2>
+
+    <div class="input-group">
+        <label>Student ID</label>
+        <input type="text" id="studentId" placeholder="Enter Student ID">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter Password">
+            <span class="toggle-btn" onclick="togglePassword()">Show</span>
+        </div>
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <div class="extra-links">
+        <p><a href="https://i.ytimg.com/vi/UnmdxReVoNc/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AG-B4AC0AWKAgwIABABGGUgZShlMA8=&rs=AOn4CLCW16xZaM21WtjwrMRKcEHRYiXQtg " target="_blank">Forgot Password?</a></p>
+        <p>Not registered? <a href="https://thumbs.dreamstime.com/b/time-to-refresh-slogan-torn-paper-background-strong-distressed-font-concept-new-beginnings-renewal-restart-motivation-406737855.jpg" target="_blank">Create Account</a></p>
+    </div>
+
+</div>
+
+<script>
+ var validUsers = [
+    { id: "mahi123", password: "Admin1" },
+    { id: "admin001", password: "Admin2" },
+    { id: "student10", password: "Stud10" },
+    { id: "nxuser45", password: "NX45" },
+    { id: "sumitm04" , password:"nobi0416"},
+    { id: "deepu12" , password:"sose26"}
+];
+
+function togglePassword() {
+    var password = document.getElementById("password");
+    var toggleBtn = document.querySelector(".toggle-btn");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggleBtn.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggleBtn.textContent = "Show";
+    }
+}
+
+function login() {
+    var studentId = document.getElementById("studentId").value;
+    var password = document.getElementById("password").value;
+
+    var isValid = false;
+
+    for (var i = 0; i < validUsers.length; i++) {
+        if (studentId === validUsers[i].id && password === validUsers[i].password) {
+            isValid = true;
+            break;
+        }
+    }
+
+    if (isValid) {
+        alert("Login Successfully ✅");
+        window.open("https://www.youtube.com");
+    } else {
+        alert("Please check ID & Password ❌");
+    }
+}
+
+
+</script>
+
+</body>
+</html>
